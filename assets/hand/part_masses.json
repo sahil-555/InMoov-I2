@@ -1,0 +1,122 @@
+{
+  "CableHolderWristV5": {
+    "infill_pct": 15.0,
+    "mass_g": 12.26,
+    "plastic_cm3": 0.0
+  },
+  "HighArmSideV3": {
+    "infill_pct": 30.0,
+    "mass_g": 28.62,
+    "plastic_cm3": 0.0
+  },
+  "RIGHTRobpart3V4": {
+    "infill_pct": 30.0,
+    "mass_g": 32.94,
+    "plastic_cm3": 0.0
+  },
+  "RightRobpart4V4": {
+    "infill_pct": 30.0,
+    "mass_g": 51.7,
+    "plastic_cm3": 0.0
+  },
+  "RobCableFrontV3": {
+    "infill_pct": 30.0,
+    "mass_g": 10.64,
+    "plastic_cm3": 8.58
+  },
+  "RobRingV3": {
+    "infill_pct": 30.0,
+    "mass_g": 19.76,
+    "plastic_cm3": 0.0
+  },
+  "RobServoBedV6": {
+    "infill_pct": 30.0,
+    "mass_g": 38.53,
+    "plastic_cm3": 0.0
+  },
+  "RotGearV6": {
+    "infill_pct": 30.0,
+    "mass_g": 30.65,
+    "plastic_cm3": 0.0
+  },
+  "RotaWrist1V4": {
+    "infill_pct": 30.0,
+    "mass_g": 38.17,
+    "plastic_cm3": 0.0
+  },
+  "RotaWrist2V3": {
+    "infill_pct": 15.0,
+    "mass_g": 18.79,
+    "plastic_cm3": 0.0
+  },
+  "RotaWrist3V3": {
+    "infill_pct": 30.0,
+    "mass_g": 8.53,
+    "plastic_cm3": 0.0
+  },
+  "TensionerRightV1": {
+    "infill_pct": 30.0,
+    "mass_g": 11.86,
+    "plastic_cm3": 0.0
+  },
+  "armtopcover2": {
+    "infill_pct": 30.0,
+    "mass_g": 33.47,
+    "plastic_cm3": 0.0
+  },
+  "armtopcover3": {
+    "infill_pct": 30.0,
+    "mass_g": 76.32,
+    "plastic_cm3": 0.0
+  },
+  "elbowshaftgearV1": {
+    "infill_pct": 30.0,
+    "mass_g": 15.26,
+    "plastic_cm3": 0.0
+  },
+  "i2_FingersMoldX5V3": {
+    "infill_pct": 15.0,
+    "mass_g": 48.0,
+    "plastic_cm3": 38.71
+  },
+  "i2_FingersTipX5V2": {
+    "infill_pct": 15.0,
+    "mass_g": 17.88,
+    "plastic_cm3": 0.0
+  },
+  "i2_FingersX5V2": {
+    "infill_pct": 15.0,
+    "mass_g": 39.67,
+    "plastic_cm3": 31.99
+  },
+  "i2_FingersX5V2 (1)": {
+    "infill_pct": 30.0,
+    "mass_g": 61.59,
+    "plastic_cm3": 0.0
+  },
+  "i2_HandCoverV1": {
+    "infill_pct": 15.0,
+    "mass_g": 33.9,
+    "plastic_cm3": 27.34
+  },
+  "i2_PalmCoverV2": {
+    "infill_pct": 15.0,
+    "mass_g": 28.48,
+    "plastic_cm3": 22.97
+  },
+  "i2_PulleyX5V1": {
+    "infill_pct": 15.0,
+    "mass_g": 37.52,
+    "plastic_cm3": 0.0
+  },
+  "rightRobpart2V4": {
+    "infill_pct": 30.0,
+    "mass_g": 44.55,
+    "plastic_cm3": 0.0
+  },
+  "rightRobpart5V4": {
+    "infill_pct": 15.0,
+    "mass_g": 59.68,
+    "plastic_cm3": 0.0
+  }
+}

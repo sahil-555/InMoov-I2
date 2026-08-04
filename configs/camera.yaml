@@ -1,0 +1,10 @@
+# Webcam capture + intrinsics (fill via checkerboard calibration).
+device: 0
+width: 1280
+height: 720
+fps: 30
+checkerboard: { cols: 9, rows: 6, square_mm: 25 }
+intrinsics: { fx: null, fy: null, cx: null, cy: null }
+distortion: null
+# Metric-scale recovery for monocular depth (table-plane + reference dimension).
+table_plane_ref_mm: null

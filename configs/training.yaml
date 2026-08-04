@@ -1,0 +1,9 @@
+# Grasp-synthesis net training (small batches for 6 GB VRAM).
+grasp_net:
+  epochs: 50
+  batch_size: 16
+  lr: 0.001
+  device: cuda
+data:
+  synthetic_dir: data/synthetic
+  real_dir: data/real

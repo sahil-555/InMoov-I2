@@ -1,0 +1,15 @@
+# End-to-end pipeline config.
+mode: dry              # dry | sim | live
+fps_target: 5          # realistic on a 6 GB GTX 1060 with staged perception
+stages:
+  depth: true
+  detect: true
+  segment: true
+  grasp: true
+  control: true
+serial: { port: COM3, baud: 115200 }
+# 6 GB-VRAM-aware model sizes.
+models:
+  depth: "depth-anything-v2-vits"
+  detect: "yolov8n"
+  segment: "sam2-tiny"

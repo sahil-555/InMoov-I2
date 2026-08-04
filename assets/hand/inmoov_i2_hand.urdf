@@ -1,0 +1,443 @@
+<?xml version="1.0"?>
+<robot name="inmoov_i2_right_hand">
+  <!-- InMoov i2 right hand: 17 DOF, tendon-driven, passive spring return -->
+  <!-- Frame: wrist at origin; +y toward fingertips; +z up (palm back) -->
+  <!-- MuJoCo extension: keep visual meshes (URDF default discards them) -->
+  <mujoco>
+    <compiler meshdir="." discardvisual="false" fusestatic="false" balanceinertia="true"/>
+  </mujoco>
+
+  <!-- ===== PALM BASE ===== -->
+  <link name="palm">
+    <inertial>
+      <origin xyz="0 0.012 0" rpy="0 0 0"/>
+      <mass value="0.060"/>
+      <inertia ixx="0.00008" ixy="0" ixz="0" iyy="0.00010" iyz="0" izz="0.00009"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 -0.012 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/palm_oriented.obj"/>
+      </geometry>
+      <material name="palm_plastic"><color rgba="0.9 0.9 0.9 1.0"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.080 0.056 0.018"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ===== WRIST PITCH (servo 6) ===== -->
+  <joint name="wrist" type="revolute">
+    <parent link="palm"/>
+    <child link="wrist_link"/>
+    <origin xyz="0 0.056 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.785" upper="0.785" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <link name="wrist_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.045"/>
+      <inertia ixx="0.00005" ixy="0" ixz="0" iyy="0.00006" iyz="0" izz="0.00005"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.040 0.020 0.020"/>
+      </geometry>
+      <material name="wrist_plastic"><color rgba="0.85 0.85 0.85 1.0"/></material>
+    </visual>
+  </link>
+
+  <!-- ===== PINKY FINGER ===== -->
+  <link name="pinky_base">
+    <inertial>
+      <origin xyz="0 0.025 0" rpy="0 0 0"/>
+      <mass value="0.012"/>
+      <inertia ixx="0.000003" ixy="0" ixz="0" iyy="0.000005" iyz="0" izz="0.000004"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/prox_oriented.obj"/>
+      </geometry>
+      <material name="finger_plastic"><color rgba="0.8 0.8 0.8 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="pinky_mcp" type="revolute">
+    <parent link="palm"/>
+    <child link="pinky_base"/>
+    <origin xyz="0.024000 0.038000 0.011000" rpy="0 0 0.000000"/>
+    <axis xyz="1.000000 -0.000000 0.000000"/>
+    <limit lower="0" upper="1.5708" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <joint name="pinky_pip" type="revolute">
+    <parent link="pinky_base"/>
+    <child link="pinky_pip"/>
+    <origin xyz="0 0.050 0" rpy="0 0 0"/>
+    <axis xyz="1.000000 -0.000000 0.000000"/>
+    <limit lower="0" upper="1.745" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <link name="pinky_pip">
+    <inertial>
+      <origin xyz="0 0.020 0" rpy="0 0 0"/>
+      <mass value="0.008"/>
+      <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000003" iyz="0" izz="0.000002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/mid_oriented.obj"/>
+      </geometry>
+      <material name="finger_plastic"><color rgba="0.8 0.8 0.8 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="pinky_dip" type="revolute">
+    <parent link="pinky_pip"/>
+    <child link="pinky_tip"/>
+    <origin xyz="0 0.039 0" rpy="0 0 0"/>
+    <axis xyz="1.000000 -0.000000 0.000000"/>
+    <limit lower="0" upper="1.222" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <link name="pinky_tip">
+    <inertial>
+      <origin xyz="0 0.011 0" rpy="0 0 0"/>
+      <mass value="0.005"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/tip_oriented.obj"/>
+      </geometry>
+      <material name="fingertip_silicone"><color rgba="0.3 0.3 0.3 1.0"/></material>
+    </visual>
+  </link>
+
+  <!-- ===== RING FINGER ===== -->
+  <link name="ring_base">
+    <inertial>
+      <origin xyz="0 0.025 0" rpy="0 0 0"/>
+      <mass value="0.012"/>
+      <inertia ixx="0.000003" ixy="0" ixz="0" iyy="0.000005" iyz="0" izz="0.000004"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/prox_oriented.obj"/>
+      </geometry>
+      <material name="finger_plastic"><color rgba="0.8 0.8 0.8 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="ring_mcp" type="revolute">
+    <parent link="palm"/>
+    <child link="ring_base"/>
+    <origin xyz="0.008000 0.041000 0.011000" rpy="0 0 0.000000"/>
+    <axis xyz="1.000000 -0.000000 0.000000"/>
+    <limit lower="0" upper="1.5708" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <joint name="ring_pip" type="revolute">
+    <parent link="ring_base"/>
+    <child link="ring_pip"/>
+    <origin xyz="0 0.050 0" rpy="0 0 0"/>
+    <axis xyz="1.000000 -0.000000 0.000000"/>
+    <limit lower="0" upper="1.745" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <link name="ring_pip">
+    <inertial>
+      <origin xyz="0 0.020 0" rpy="0 0 0"/>
+      <mass value="0.008"/>
+      <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000003" iyz="0" izz="0.000002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/mid_oriented.obj"/>
+      </geometry>
+      <material name="finger_plastic"><color rgba="0.8 0.8 0.8 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="ring_dip" type="revolute">
+    <parent link="ring_pip"/>
+    <child link="ring_tip"/>
+    <origin xyz="0 0.039 0" rpy="0 0 0"/>
+    <axis xyz="1.000000 -0.000000 0.000000"/>
+    <limit lower="0" upper="1.222" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <link name="ring_tip">
+    <inertial>
+      <origin xyz="0 0.011 0" rpy="0 0 0"/>
+      <mass value="0.005"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/tip_oriented.obj"/>
+      </geometry>
+      <material name="fingertip_silicone"><color rgba="0.3 0.3 0.3 1.0"/></material>
+    </visual>
+  </link>
+
+  <!-- ===== MIDDLE FINGER ===== -->
+  <link name="middle_base">
+    <inertial>
+      <origin xyz="0 0.025 0" rpy="0 0 0"/>
+      <mass value="0.012"/>
+      <inertia ixx="0.000003" ixy="0" ixz="0" iyy="0.000005" iyz="0" izz="0.000004"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/prox_oriented.obj"/>
+      </geometry>
+      <material name="finger_plastic"><color rgba="0.8 0.8 0.8 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="middle_mcp" type="revolute">
+    <parent link="palm"/>
+    <child link="middle_base"/>
+    <origin xyz="-0.008000 0.045000 0.011000" rpy="0 0 0.000000"/>
+    <axis xyz="1.000000 -0.000000 0.000000"/>
+    <limit lower="0" upper="1.5708" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <joint name="middle_pip" type="revolute">
+    <parent link="middle_base"/>
+    <child link="middle_pip"/>
+    <origin xyz="0 0.050 0" rpy="0 0 0"/>
+    <axis xyz="1.000000 -0.000000 0.000000"/>
+    <limit lower="0" upper="1.745" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <link name="middle_pip">
+    <inertial>
+      <origin xyz="0 0.020 0" rpy="0 0 0"/>
+      <mass value="0.008"/>
+      <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000003" iyz="0" izz="0.000002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/mid_oriented.obj"/>
+      </geometry>
+      <material name="finger_plastic"><color rgba="0.8 0.8 0.8 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="middle_dip" type="revolute">
+    <parent link="middle_pip"/>
+    <child link="middle_tip"/>
+    <origin xyz="0 0.039 0" rpy="0 0 0"/>
+    <axis xyz="1.000000 -0.000000 0.000000"/>
+    <limit lower="0" upper="1.222" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <link name="middle_tip">
+    <inertial>
+      <origin xyz="0 0.011 0" rpy="0 0 0"/>
+      <mass value="0.005"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/tip_oriented.obj"/>
+      </geometry>
+      <material name="fingertip_silicone"><color rgba="0.3 0.3 0.3 1.0"/></material>
+    </visual>
+  </link>
+
+  <!-- ===== INDEX FINGER ===== -->
+  <link name="index_base">
+    <inertial>
+      <origin xyz="0 0.025 0" rpy="0 0 0"/>
+      <mass value="0.012"/>
+      <inertia ixx="0.000003" ixy="0" ixz="0" iyy="0.000005" iyz="0" izz="0.000004"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/prox_oriented.obj"/>
+      </geometry>
+      <material name="finger_plastic"><color rgba="0.8 0.8 0.8 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="index_mcp" type="revolute">
+    <parent link="palm"/>
+    <child link="index_base"/>
+    <origin xyz="-0.022000 0.042000 0.011000" rpy="0 0 0.000000"/>
+    <axis xyz="1.000000 -0.000000 0.000000"/>
+    <limit lower="0" upper="1.5708" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <joint name="index_pip" type="revolute">
+    <parent link="index_base"/>
+    <child link="index_pip"/>
+    <origin xyz="0 0.050 0" rpy="0 0 0"/>
+    <axis xyz="1.000000 -0.000000 0.000000"/>
+    <limit lower="0" upper="1.745" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <link name="index_pip">
+    <inertial>
+      <origin xyz="0 0.020 0" rpy="0 0 0"/>
+      <mass value="0.008"/>
+      <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000003" iyz="0" izz="0.000002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/mid_oriented.obj"/>
+      </geometry>
+      <material name="finger_plastic"><color rgba="0.8 0.8 0.8 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="index_dip" type="revolute">
+    <parent link="index_pip"/>
+    <child link="index_tip"/>
+    <origin xyz="0 0.039 0" rpy="0 0 0"/>
+    <axis xyz="1.000000 -0.000000 0.000000"/>
+    <limit lower="0" upper="1.222" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <link name="index_tip">
+    <inertial>
+      <origin xyz="0 0.011 0" rpy="0 0 0"/>
+      <mass value="0.005"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/tip_oriented.obj"/>
+      </geometry>
+      <material name="fingertip_silicone"><color rgba="0.3 0.3 0.3 1.0"/></material>
+    </visual>
+  </link>
+
+  <!-- ===== THUMB FINGER ===== -->
+  <link name="thumb_base">
+    <inertial>
+      <origin xyz="0 0.025 0" rpy="0 0 0"/>
+      <mass value="0.012"/>
+      <inertia ixx="0.000003" ixy="0" ixz="0" iyy="0.000005" iyz="0" izz="0.000004"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/prox_oriented.obj"/>
+      </geometry>
+      <material name="finger_plastic"><color rgba="0.8 0.8 0.8 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="thumb_mcp" type="revolute">
+    <parent link="palm"/>
+    <child link="thumb_base"/>
+    <origin xyz="-0.033500 0.028000 0.000000" rpy="0 0 -0.733038"/>
+    <axis xyz="0.743145 0.669131 0.000000"/>
+    <limit lower="0" upper="1.5708" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <joint name="thumb_pip" type="revolute">
+    <parent link="thumb_base"/>
+    <child link="thumb_pip"/>
+    <origin xyz="0 0.050 0" rpy="0 0 0"/>
+    <axis xyz="0.743145 0.669131 0.000000"/>
+    <limit lower="0" upper="1.745" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <link name="thumb_pip">
+    <inertial>
+      <origin xyz="0 0.020 0" rpy="0 0 0"/>
+      <mass value="0.008"/>
+      <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000003" iyz="0" izz="0.000002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/mid_oriented.obj"/>
+      </geometry>
+      <material name="finger_plastic"><color rgba="0.8 0.8 0.8 1.0"/></material>
+    </visual>
+  </link>
+
+  <joint name="thumb_dip" type="revolute">
+    <parent link="thumb_pip"/>
+    <child link="thumb_tip"/>
+    <origin xyz="0 0.039 0" rpy="0 0 0"/>
+    <axis xyz="0.743145 0.669131 0.000000"/>
+    <limit lower="0" upper="1.222" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <link name="thumb_tip">
+    <inertial>
+      <origin xyz="0 0.011 0" rpy="0 0 0"/>
+      <mass value="0.005"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="meshes/real/tip_oriented.obj"/>
+      </geometry>
+      <material name="fingertip_silicone"><color rgba="0.3 0.3 0.3 1.0"/></material>
+    </visual>
+  </link>
+
+  <!-- ===== THUMB CMC OPPOSITION (servo 7) ===== -->
+  <joint name="thumb_opposition" type="revolute">
+    <parent link="palm"/>
+    <child link="thumb_opp"/>
+    <origin xyz="-0.035 0.028 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0" upper="1.6" effort="2.45" velocity="2.0"/>
+    <dynamics damping="0.02" friction="0.0"/>
+  </joint>
+
+  <link name="thumb_opp">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.001"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+  </link>
+
+  <!-- ===== TRANSMISSION (future: map servos to joints) ===== -->
+  <!-- Servo allocation: 1-5=finger flex, 6=wrist, 7=thumb opposition -->
+
+</robot>

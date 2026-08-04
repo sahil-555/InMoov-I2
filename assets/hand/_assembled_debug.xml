@@ -1,0 +1,26 @@
+<mujoco>
+  <compiler meshdir="E:/Projects/inMoovi2/assets/hand\meshes\real" angle="radian"/>
+  <visual><global offwidth="700" offheight="780"/><headlight diffuse="0.55 0.55 0.55" ambient="0.45 0.45 0.45"/></visual>
+  <asset>
+    <mesh name="palm" file="palm_oriented.obj"/><mesh name="prox" file="prox_oriented.obj"/>
+    <mesh name="mid" file="mid_oriented.obj"/><mesh name="tip" file="tip_oriented.obj"/>
+  </asset>
+  <worldbody>
+    <light pos="0.15 -0.15 0.4" dir="-0.3 0.3 -0.9" diffuse="0.8 0.8 0.8"/>
+    <geom type="mesh" mesh="palm" pos="0.000000 -0.020000 0.000000" rgba="0.62 0.64 0.72 1"/>
+    <geom type="mesh" mesh="prox" pos="0.024000 0.038000 0.011000" quat="0.998201 -0.059964 0.000000 0.000000" rgba="0.83 0.84 0.89 1"/>
+    <geom type="mesh" mesh="mid" pos="0.024000 0.077827 0.006198" quat="0.990901 -0.134590 0.000000 0.000000" rgba="0.83 0.84 0.89 1"/>
+    <geom type="mesh" mesh="tip" pos="0.024000 0.107973 -0.002146" quat="0.981048 -0.193767 0.000000 0.000000" rgba="0.9 0.62 0.56 1"/>
+    <geom type="mesh" mesh="prox" pos="0.008000 0.041000 0.011000" quat="0.998201 -0.059964 0.000000 0.000000" rgba="0.83 0.84 0.89 1"/>
+    <geom type="mesh" mesh="mid" pos="0.008000 0.080827 0.006198" quat="0.990901 -0.134590 0.000000 0.000000" rgba="0.83 0.84 0.89 1"/>
+    <geom type="mesh" mesh="tip" pos="0.008000 0.110973 -0.002146" quat="0.981048 -0.193767 0.000000 0.000000" rgba="0.9 0.62 0.56 1"/>
+    <geom type="mesh" mesh="prox" pos="-0.008000 0.045000 0.011000" quat="0.998201 -0.059964 0.000000 0.000000" rgba="0.83 0.84 0.89 1"/>
+    <geom type="mesh" mesh="mid" pos="-0.008000 0.084827 0.006198" quat="0.990901 -0.134590 0.000000 0.000000" rgba="0.83 0.84 0.89 1"/>
+    <geom type="mesh" mesh="tip" pos="-0.008000 0.114973 -0.002146" quat="0.981048 -0.193767 0.000000 0.000000" rgba="0.9 0.62 0.56 1"/>
+    <geom type="mesh" mesh="prox" pos="-0.022000 0.042000 0.011000" quat="0.998201 -0.059964 0.000000 0.000000" rgba="0.83 0.84 0.89 1"/>
+    <geom type="mesh" mesh="mid" pos="-0.022000 0.081827 0.006198" quat="0.990901 -0.134590 0.000000 0.000000" rgba="0.83 0.84 0.89 1"/>
+    <geom type="mesh" mesh="tip" pos="-0.022000 0.111973 -0.002146" quat="0.981048 -0.193767 0.000000 0.000000" rgba="0.9 0.62 0.56 1"/>
+    <geom type="mesh" mesh="prox" pos="-0.036000 0.024000 0.002000" quat="0.705391 -0.088636 -0.087678 0.697768" rgba="0.83 0.84 0.89 1"/>
+    <geom type="mesh" mesh="tip" pos="-0.074866 0.024422 -0.007925" quat="0.688836 -0.175889 -0.173988 0.681392" rgba="0.9 0.62 0.56 1"/>
+  </worldbody>
+</mujoco>

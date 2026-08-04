@@ -1,0 +1,9 @@
+# NVIDIA NIM (free cloud API). Key read from the NVIDIA_API_KEY env var.
+base_url: https://integrate.api.nvidia.com/v1
+api_key_env: NVIDIA_API_KEY
+timeout_s: 30
+cache: true            # cache responses (free-tier rate limits)
+fallback_local: true   # fall back to local OSS if the API is unavailable
+models:
+  vlm: "nvidia/vila"            # grasp-affordance reasoning (confirm exact endpoint)
+  grounding: "nvidia/grounding-dino"  # open-vocab detection (confirm exact endpoint)
