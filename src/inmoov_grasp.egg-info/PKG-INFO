@@ -1,0 +1,77 @@
+Metadata-Version: 2.4
+Name: inmoov-grasp
+Version: 0.0.0
+Summary: Autonomous grasping for the 3D-printed InMoov i2 humanoid hand (deep learning + MuJoCo).
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+
+# InMoov i2 Autonomous Grasping
+
+Turning the research proposal *"Autonomous Grasping with a 3D-Printed InMoov i2
+Humanoid Hand using Deep Learning"* into a running system: a closed
+perception → grasp-reasoning → control loop, validated in MuJoCo before it ever
+moves a physical servo.
+
+See `docs/superpowers/specs/2026-06-20-build-environment-design.md` for the build
+design and `~/.claude/plans/twinkling-booping-manatee.md` for the 15-day plan.
+
+## The two digital twins
+
+The hand is defined once in `src/inmoov_grasp/common/handspec.py` (dimensions from
+the proposal). Everything is generated from it so nothing drifts:
+
+- **MuJoCo physics model** — `scripts/gen_hand_mjcf.py` → `assets/hand/inmoov_i2.xml`.
+  Tendon-driven like the real hand: 5 finger servos + 1 wrist = **6 MG995 in the
+  forearm**, **passive spring return** (joint springs, rest = extended), and **SS49E
+  Hall feedback** (`jointpos` sensors). Run `scripts/sim_sweep.py --view` to watch it
+  flex and spring back. See `docs/hardware.md`.
+- **Three.js web viewer** — `scripts/build_viewer.py` → `viewer/index.html`
+  (double-click to open; orbit, per-finger + wrist sliders, Open/Fist/Pinch, export pose).
+
+## Quickstart
+
+```powershell
+# 1. environment (CUDA 12.1 torch + the 6 GB-aware stack; ~5 GB download)
+.\dev.ps1 setup
+
+# 2. the assembled 3D model
+.\dev.ps1 model         # generate the MuJoCo XML
+.\dev.ps1 viewer        # build + open the web viewer
+.\dev.ps1 simview       # actuate it in MuJoCo (needs the venv)
+
+# 3. tests + control path
+.\dev.ps1 test          # pytest
+.\dev.ps1 dry           # pose -> servo PWM -> serial (no hardware)
+.\dev.ps1 live COM3     # same, arming real servos
+```
+
+(`make` targets and raw `python scripts/*.py` calls work too.)
+
+## The create → test → enhance → finalize loop
+
+- **create / enhance** — fill in modules under `src/inmoov_grasp/` (stubs exist for
+  every stage); add tests under `tests/`.
+- **test** — `dev.ps1 test` (unit), `dev.ps1 dry` (control path), `dev.ps1 sim`
+  (physics actuation), `gen_data.py --viz` (sim data, days 5-6).
+- **digital vs physical** — every runner defaults to **dry**; `--live --port COMx`
+  flips the same code path to real servos via `serial_bridge.py`
+  (firmware in `firmware/arduino/servo_control`).
+- **finalize** — `eval.py` (metrics vs 3 baselines) + report/demo via the docx/pptx skills.
+
+## Layout
+
+```
+src/inmoov_grasp/  sensing perception grasp control hardware sim pipeline eval common
+assets/hand/       generated MuJoCo model
+viewer/            generated Three.js viewer
+scripts/           gen_hand_mjcf, build_viewer, sim_sweep, run_live, calibrate_servos, ...
+firmware/arduino/  servo serial controller sketch
+configs/           camera, nim, pipeline, training YAMLs
+tests/             pure-Python unit tests (kinematics, quality, servo map, joint state)
+```
+
+## Hardware / constraints
+
+Webcam only, Arduino + servos, **NVIDIA GTX 1060 (6 GB VRAM)**, Win11, Python 3.12.
+The 6 GB budget drives small checkpoints (Depth-Anything-V2 ViT-S, SAM2 tiny, YOLOv8n)
+and pushes open-vocab detection + VLM affordance reasoning to the NVIDIA NIM cloud.
